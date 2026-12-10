@@ -34,3 +34,16 @@ The product is a class ledger, not a SaaS dashboard. The interface should feel l
 ## Scope note
 
 Seed data is demo data. Team names and NIMs come from the assignment; emails use `example.com`, course codes and lecturers are placeholders, and the footer says the data lives in memory. The application is a course prototype without authentication.
+
+## Additions for tugas 9–15
+
+The auth screen, dashboard, and member profile reuse the same paper-ledger identity rather than introducing a second visual language.
+
+| Decision | Reason |
+| --- | --- |
+| Split auth screen: brand column left, single card right | Register and login are the first screens a marker sees; the brand column carries the course identity without a marketing hero. |
+| One accent rule on top of the auth card | The terracotta margin rule already marks the workspace; the card repeats it as the only elevation cue. |
+| Dashboard reuses the summary strip, progress rail, and deadline list | The screen answers "what is due next" with the same components as Tugas and Rekap, so no new card grid appears. |
+| Account block sits above the sidebar footer | Session state belongs to chrome, not content; it must not compete with navigation. |
+| Profile page is a separate static document | Tugas 12 asks for one page listing every member; it works on Vercel without a backend and keeps the app shell uncluttered. |
+| Demo mode banner, plain and full width | When the frontend runs without a backend the page must say so; hiding write controls keeps the demo honest. |

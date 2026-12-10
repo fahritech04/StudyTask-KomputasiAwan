@@ -1,0 +1,407 @@
+{
+  "mahasiswa": [
+    {
+      "id": 2,
+      "nama": "Firdaus Akbar Amrullah",
+      "nim": "103012580011",
+      "email": "firdaus.akbar@example.com",
+      "program_studi": "S1 Teknik Informatika"
+    },
+    {
+      "id": 4,
+      "nama": "Gede Astu Nugraha",
+      "nim": "103012580026",
+      "email": "gede.astu@example.com",
+      "program_studi": "S1 Teknik Informatika"
+    },
+    {
+      "id": 3,
+      "nama": "Muhammad Raihan Fahrifi",
+      "nim": "103012580017",
+      "email": "raihan.fahrifi@example.com",
+      "program_studi": "S1 Teknik Informatika"
+    },
+    {
+      "id": 1,
+      "nama": "Rafa Suryaputra",
+      "nim": "103012580048",
+      "email": "rafa.suryaputra@example.com",
+      "program_studi": "S1 Teknik Informatika"
+    }
+  ],
+  "mata_kuliah": [
+    {
+      "id": 1,
+      "kode": "IF2101",
+      "nama": "Basis Data",
+      "sks": 3,
+      "dosen": "Dosen pengampu"
+    },
+    {
+      "id": 2,
+      "kode": "IF2202",
+      "nama": "Pemrograman Web",
+      "sks": 3,
+      "dosen": "Dosen pengampu"
+    },
+    {
+      "id": 3,
+      "kode": "IF2303",
+      "nama": "Jaringan Komputer",
+      "sks": 3,
+      "dosen": "Dosen pengampu"
+    },
+    {
+      "id": 4,
+      "kode": "IF2404",
+      "nama": "Sistem Operasi",
+      "sks": 2,
+      "dosen": "Dosen pengampu"
+    }
+  ],
+  "tugas": [
+    {
+      "id": 1,
+      "id_mahasiswa": 1,
+      "id_mata_kuliah": 1,
+      "judul": "Responsi normalisasi",
+      "deskripsi": "Kerjakan studi kasus normalisasi sampai bentuk ketiga.",
+      "deadline": "2026-12-07",
+      "status": "belum",
+      "mahasiswa_nama": "Rafa Suryaputra",
+      "mahasiswa_nim": "103012580048",
+      "mata_kuliah_kode": "IF2101",
+      "mata_kuliah_nama": "Basis Data"
+    },
+    {
+      "id": 2,
+      "id_mahasiswa": 2,
+      "id_mata_kuliah": 1,
+      "judul": "ERD perpustakaan",
+      "deskripsi": "Gambarkan entitas, relasi, dan kardinalitas.",
+      "deadline": "2026-12-09",
+      "status": "dikerjakan",
+      "mahasiswa_nama": "Firdaus Akbar Amrullah",
+      "mahasiswa_nim": "103012580011",
+      "mata_kuliah_kode": "IF2101",
+      "mata_kuliah_nama": "Basis Data"
+    },
+    {
+      "id": 3,
+      "id_mahasiswa": 3,
+      "id_mata_kuliah": 2,
+      "judul": "Halaman formulir pendaftaran",
+      "deskripsi": "Buat formulir HTML dengan validasi dasar.",
+      "deadline": "2026-12-10",
+      "status": "dikerjakan",
+      "mahasiswa_nama": "Muhammad Raihan Fahrifi",
+      "mahasiswa_nim": "103012580017",
+      "mata_kuliah_kode": "IF2202",
+      "mata_kuliah_nama": "Pemrograman Web"
+    },
+    {
+      "id": 4,
+      "id_mahasiswa": 4,
+      "id_mata_kuliah": 3,
+      "judul": "Subnetting kelas C",
+      "deskripsi": "Hitung pembagian subnet untuk lima divisi.",
+      "deadline": "2026-12-11",
+      "status": "belum",
+      "mahasiswa_nama": "Gede Astu Nugraha",
+      "mahasiswa_nim": "103012580026",
+      "mata_kuliah_kode": "IF2303",
+      "mata_kuliah_nama": "Jaringan Komputer"
+    },
+    {
+      "id": 5,
+      "id_mahasiswa": 1,
+      "id_mata_kuliah": 2,
+      "judul": "Validasi form sisi klien",
+      "deskripsi": "Tambahkan pesan kesalahan pada setiap field.",
+      "deadline": "2026-12-12",
+      "status": "selesai",
+      "mahasiswa_nama": "Rafa Suryaputra",
+      "mahasiswa_nim": "103012580048",
+      "mata_kuliah_kode": "IF2202",
+      "mata_kuliah_nama": "Pemrograman Web"
+    },
+    {
+      "id": 6,
+      "id_mahasiswa": 2,
+      "id_mata_kuliah": 3,
+      "judul": "Konfigurasi VLAN",
+      "deskripsi": "Susun konfigurasi VLAN untuk topologi lab.",
+      "deadline": "2026-12-14",
+      "status": "belum",
+      "mahasiswa_nama": "Firdaus Akbar Amrullah",
+      "mahasiswa_nim": "103012580011",
+      "mata_kuliah_kode": "IF2303",
+      "mata_kuliah_nama": "Jaringan Komputer"
+    },
+    {
+      "id": 7,
+      "id_mahasiswa": 3,
+      "id_mata_kuliah": 1,
+      "judul": "Latihan query JOIN",
+      "deskripsi": "Selesaikan sepuluh query gabungan pada skema kelas.",
+      "deadline": "2026-12-16",
+      "status": "selesai",
+      "mahasiswa_nama": "Muhammad Raihan Fahrifi",
+      "mahasiswa_nim": "103012580017",
+      "mata_kuliah_kode": "IF2101",
+      "mata_kuliah_nama": "Basis Data"
+    },
+    {
+      "id": 8,
+      "id_mahasiswa": 4,
+      "id_mata_kuliah": 4,
+      "judul": "Laporan praktikum proses",
+      "deskripsi": "Catat hasil pengamatan proses dan thread.",
+      "deadline": "2026-12-18",
+      "status": "dikerjakan",
+      "mahasiswa_nama": "Gede Astu Nugraha",
+      "mahasiswa_nim": "103012580026",
+      "mata_kuliah_kode": "IF2404",
+      "mata_kuliah_nama": "Sistem Operasi"
+    },
+    {
+      "id": 9,
+      "id_mahasiswa": 1,
+      "id_mata_kuliah": 4,
+      "judul": "Simulasi penjadwalan CPU",
+      "deskripsi": "Bandingkan FCFS, SJF, dan round robin.",
+      "deadline": "2026-12-20",
+      "status": "belum",
+      "mahasiswa_nama": "Rafa Suryaputra",
+      "mahasiswa_nim": "103012580048",
+      "mata_kuliah_kode": "IF2404",
+      "mata_kuliah_nama": "Sistem Operasi"
+    },
+    {
+      "id": 10,
+      "id_mahasiswa": 2,
+      "id_mata_kuliah": 4,
+      "judul": "Slide presentasi kelompok",
+      "deskripsi": "Rangkum bab manajemen memori menjadi delapan slide.",
+      "deadline": "2026-12-24",
+      "status": "belum",
+      "mahasiswa_nama": "Firdaus Akbar Amrullah",
+      "mahasiswa_nim": "103012580011",
+      "mata_kuliah_kode": "IF2404",
+      "mata_kuliah_nama": "Sistem Operasi"
+    },
+    {
+      "id": 11,
+      "id_mahasiswa": 3,
+      "id_mata_kuliah": 3,
+      "judul": "Analisis paket dengan Wireshark",
+      "deskripsi": "Identifikasi tiga protokol dari tangkapan paket.",
+      "deadline": "2026-12-31",
+      "status": "selesai",
+      "mahasiswa_nama": "Muhammad Raihan Fahrifi",
+      "mahasiswa_nim": "103012580017",
+      "mata_kuliah_kode": "IF2303",
+      "mata_kuliah_nama": "Jaringan Komputer"
+    },
+    {
+      "id": 12,
+      "id_mahasiswa": 4,
+      "id_mata_kuliah": 2,
+      "judul": "Refleksi mingguan",
+      "deskripsi": "Tulis catatan belajar dan kendala minggu ini.",
+      "deadline": "2027-01-07",
+      "status": "belum",
+      "mahasiswa_nama": "Gede Astu Nugraha",
+      "mahasiswa_nim": "103012580026",
+      "mata_kuliah_kode": "IF2202",
+      "mata_kuliah_nama": "Pemrograman Web"
+    }
+  ],
+  "rekap": {
+    "total_tugas": 12,
+    "selesai": 3,
+    "dikerjakan": 3,
+    "belum": 6,
+    "lewat_tenggat": 2,
+    "mahasiswa": [
+      {
+        "id": 2,
+        "nama": "Firdaus Akbar Amrullah",
+        "nim": "103012580011",
+        "total": 3,
+        "selesai": 0,
+        "per_mata_kuliah": [
+          {
+            "id_mata_kuliah": 1,
+            "kode": "IF2101",
+            "nama": "Basis Data",
+            "total": 1,
+            "selesai": 0
+          },
+          {
+            "id_mata_kuliah": 2,
+            "kode": "IF2202",
+            "nama": "Pemrograman Web",
+            "total": 0,
+            "selesai": 0
+          },
+          {
+            "id_mata_kuliah": 3,
+            "kode": "IF2303",
+            "nama": "Jaringan Komputer",
+            "total": 1,
+            "selesai": 0
+          },
+          {
+            "id_mata_kuliah": 4,
+            "kode": "IF2404",
+            "nama": "Sistem Operasi",
+            "total": 1,
+            "selesai": 0
+          }
+        ]
+      },
+      {
+        "id": 4,
+        "nama": "Gede Astu Nugraha",
+        "nim": "103012580026",
+        "total": 3,
+        "selesai": 0,
+        "per_mata_kuliah": [
+          {
+            "id_mata_kuliah": 1,
+            "kode": "IF2101",
+            "nama": "Basis Data",
+            "total": 0,
+            "selesai": 0
+          },
+          {
+            "id_mata_kuliah": 2,
+            "kode": "IF2202",
+            "nama": "Pemrograman Web",
+            "total": 1,
+            "selesai": 0
+          },
+          {
+            "id_mata_kuliah": 3,
+            "kode": "IF2303",
+            "nama": "Jaringan Komputer",
+            "total": 1,
+            "selesai": 0
+          },
+          {
+            "id_mata_kuliah": 4,
+            "kode": "IF2404",
+            "nama": "Sistem Operasi",
+            "total": 1,
+            "selesai": 0
+          }
+        ]
+      },
+      {
+        "id": 3,
+        "nama": "Muhammad Raihan Fahrifi",
+        "nim": "103012580017",
+        "total": 3,
+        "selesai": 2,
+        "per_mata_kuliah": [
+          {
+            "id_mata_kuliah": 1,
+            "kode": "IF2101",
+            "nama": "Basis Data",
+            "total": 1,
+            "selesai": 1
+          },
+          {
+            "id_mata_kuliah": 2,
+            "kode": "IF2202",
+            "nama": "Pemrograman Web",
+            "total": 1,
+            "selesai": 0
+          },
+          {
+            "id_mata_kuliah": 3,
+            "kode": "IF2303",
+            "nama": "Jaringan Komputer",
+            "total": 1,
+            "selesai": 1
+          },
+          {
+            "id_mata_kuliah": 4,
+            "kode": "IF2404",
+            "nama": "Sistem Operasi",
+            "total": 0,
+            "selesai": 0
+          }
+        ]
+      },
+      {
+        "id": 1,
+        "nama": "Rafa Suryaputra",
+        "nim": "103012580048",
+        "total": 3,
+        "selesai": 1,
+        "per_mata_kuliah": [
+          {
+            "id_mata_kuliah": 1,
+            "kode": "IF2101",
+            "nama": "Basis Data",
+            "total": 1,
+            "selesai": 0
+          },
+          {
+            "id_mata_kuliah": 2,
+            "kode": "IF2202",
+            "nama": "Pemrograman Web",
+            "total": 1,
+            "selesai": 1
+          },
+          {
+            "id_mata_kuliah": 3,
+            "kode": "IF2303",
+            "nama": "Jaringan Komputer",
+            "total": 0,
+            "selesai": 0
+          },
+          {
+            "id_mata_kuliah": 4,
+            "kode": "IF2404",
+            "nama": "Sistem Operasi",
+            "total": 1,
+            "selesai": 0
+          }
+        ]
+      }
+    ],
+    "mata_kuliah": [
+      {
+        "id": 1,
+        "kode": "IF2101",
+        "nama": "Basis Data",
+        "total": 3,
+        "selesai": 1
+      },
+      {
+        "id": 2,
+        "kode": "IF2202",
+        "nama": "Pemrograman Web",
+        "total": 3,
+        "selesai": 1
+      },
+      {
+        "id": 3,
+        "kode": "IF2303",
+        "nama": "Jaringan Komputer",
+        "total": 3,
+        "selesai": 1
+      },
+      {
+        "id": 4,
+        "kode": "IF2404",
+        "nama": "Sistem Operasi",
+        "total": 3,
+        "selesai": 0
+      }
+    ]
+  }
+}

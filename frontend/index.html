@@ -5,6 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Tugas · StudyTask</title>
   <meta name="description" content="StudyTask menyatukan data mahasiswa, mata kuliah, tugas, dan progres kelas dalam satu ruang kerja.">
+  <!-- Kosongkan bila frontend dan backend satu origin. Isi dengan URL backend (tanpa /api)
+       bila frontend di-deploy terpisah, misalnya https://api.example.com -->
+  <meta name="studytask-api-base" content="">
+  <!-- Bila diset "1" (misalnya pada deploy Vercel), frontend membaca data/demo.json
+       dan mematikan semua penulisan karena tidak ada backend di origin yang sama. -->
+  <meta name="studytask-demo" content="">
   <link rel="stylesheet" href="/css/styles.css">
   <script>
     (() => {
@@ -52,20 +58,93 @@
     </symbol>
   </svg>
 
-  <div class="app-shell">
+  <section class="auth" id="auth-screen" hidden aria-labelledby="auth-title">
+    <div class="auth-brand">
+      <p class="auth-kicker">Komputasi Awan dan Terdistribusi</p>
+      <h1 id="auth-title">StudyTask</h1>
+      <p class="auth-lede">Ruang kerja kelas untuk mencatat tugas, memantau tenggat, dan membaca rekap progres setiap mahasiswa pada setiap mata kuliah.</p>
+      <ul class="auth-points">
+        <li>Tiga entitas: mahasiswa, mata kuliah, dan tugas.</li>
+        <li>REST API JSON tanpa basis data; data kelas hidup di memori server.</li>
+        <li>Kelas IF-49-EXT01, semester ganjil 2026/2027.</li>
+      </ul>
+    </div>
+
+    <div class="auth-card">
+      <form class="auth-form" id="form-login" novalidate hidden>
+        <header class="auth-head">
+          <p class="auth-form-kicker">Masuk</p>
+          <h2>Lanjutkan kerja kelas</h2>
+          <p class="auth-note">Gunakan email dan kata sandi akun StudyTask.</p>
+        </header>
+        <p class="form-error" id="login-error" role="alert" hidden></p>
+        <div class="auth-fields">
+          <div class="field">
+            <label for="login-email">Email</label>
+            <input id="login-email" name="email" type="email" autocomplete="email" maxlength="120" required>
+          </div>
+          <div class="field">
+            <label for="login-password">Kata sandi</label>
+            <input id="login-password" name="password" type="password" autocomplete="current-password" required>
+          </div>
+        </div>
+        <button class="primary-button auth-submit" type="submit">Masuk</button>
+        <p class="auth-switch">Belum punya akun? <a href="#/register">Daftar</a></p>
+      </form>
+
+      <form class="auth-form" id="form-register" novalidate hidden>
+        <header class="auth-head">
+          <p class="auth-form-kicker">Daftar</p>
+          <h2>Buat akun koordinator</h2>
+          <p class="auth-note">Satu akun per koordinator kelas. Minimal delapan karakter untuk kata sandi.</p>
+        </header>
+        <p class="form-error" id="register-error" role="alert" hidden></p>
+        <div class="auth-fields">
+          <div class="field">
+            <label for="register-name">Nama lengkap</label>
+            <input id="register-name" name="nama" type="text" autocomplete="name" maxlength="80" required>
+          </div>
+          <div class="field">
+            <label for="register-email">Email</label>
+            <input id="register-email" name="email" type="email" autocomplete="email" maxlength="120" required>
+          </div>
+          <div class="field">
+            <label for="register-password">Kata sandi</label>
+            <input id="register-password" name="password" type="password" autocomplete="new-password" minlength="8" required>
+          </div>
+          <div class="field">
+            <label for="register-confirm">Ulangi kata sandi</label>
+            <input id="register-confirm" name="konfirmasi" type="password" autocomplete="new-password" minlength="8" required>
+          </div>
+        </div>
+        <button class="primary-button auth-submit" type="submit">Buat akun</button>
+        <p class="auth-switch">Sudah punya akun? <a href="#/login">Masuk</a></p>
+      </form>
+    </div>
+  </section>
+
+  <div class="app-shell" id="app-shell" hidden>
     <aside class="sidebar" id="sidebar" aria-label="Navigasi utama">
       <div class="brand">
         <h1>StudyTask</h1>
         <p>Ruang kerja kelas</p>
       </div>
       <nav class="nav" aria-label="Halaman">
-        <p class="nav-label">Ruang kerja</p>
+        <p class="nav-label">Ringkasan</p>
+        <a href="#/dashboard" data-route="dashboard">Dashboard</a>
         <a href="#/tugas" data-route="tugas">Tugas</a>
         <a href="#/rekap" data-route="rekap">Rekap</a>
         <p class="nav-label">Data kelas</p>
         <a href="#/mahasiswa" data-route="mahasiswa">Mahasiswa</a>
         <a href="#/mata-kuliah" data-route="mata-kuliah">Mata kuliah</a>
+        <p class="nav-label">Kelompok</p>
+        <a href="/profil.html">Profil anggota</a>
       </nav>
+      <div class="sidebar-account" id="sidebar-account" hidden>
+        <p class="account-name" id="account-name"></p>
+        <p class="account-role" id="account-role"></p>
+        <button class="quiet-button account-logout" id="logout-button" type="button">Keluar</button>
+      </div>
       <div class="sidebar-foot">
         <p>Kelas IF-49-EXT01</p>
         <p>Semester ganjil 2026/2027</p>
@@ -89,7 +168,46 @@
         </button>
       </header>
 
+      <p class="demo-banner" id="demo-banner" role="status" hidden>
+        Mode demo statis: data contoh dibaca dari <code>data/demo.json</code> dan perubahan dinonaktifkan.
+      </p>
+
       <main id="main" tabindex="-1">
+        <section class="view" id="view-dashboard" data-view="dashboard" aria-labelledby="title-dashboard">
+          <header class="view-head">
+            <div class="view-head-copy">
+              <p class="view-kicker" id="dashboard-greeting">Ringkasan kelas</p>
+              <h2 id="title-dashboard" tabindex="-1">Dashboard</h2>
+              <p class="view-lede">Tenggat terdekat, beban tiap mata kuliah, dan tugas yang perlu dibereskan lebih dulu.</p>
+            </div>
+            <button class="primary-button" type="button" data-action="new-tugas">
+              <svg class="icon" aria-hidden="true"><use href="#icon-plus"></use></svg>
+              Tugas baru
+            </button>
+          </header>
+
+          <div id="dashboard-content" hidden>
+            <div id="dashboard-summary" class="summary-slot"></div>
+            <div class="dashboard-grid">
+              <section class="dashboard-block" aria-labelledby="dashboard-deadline-title">
+                <div class="block-head">
+                  <h3 id="dashboard-deadline-title">Tenggat terdekat</h3>
+                  <a class="quiet-link" href="#/tugas">Semua tugas</a>
+                </div>
+                <ul class="deadline-list" id="dashboard-deadlines"></ul>
+              </section>
+              <section class="dashboard-block" aria-labelledby="dashboard-progress-title">
+                <div class="block-head">
+                  <h3 id="dashboard-progress-title">Progres mata kuliah</h3>
+                  <a class="quiet-link" href="#/rekap">Rekap</a>
+                </div>
+                <div class="progress-list" id="dashboard-progress"></div>
+              </section>
+            </div>
+          </div>
+          <div id="dashboard-state" class="state-slot"></div>
+        </section>
+
         <section class="view" id="view-tugas" data-view="tugas" aria-labelledby="title-tugas">
           <header class="view-head">
             <div class="view-head-copy">

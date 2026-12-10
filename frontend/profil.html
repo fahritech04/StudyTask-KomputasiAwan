@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Profil anggota · StudyTask</title>
+  <meta name="description" content="Profil empat anggota Kelompok Ayayo Team untuk mata kuliah Komputasi Awan dan Terdistribusi, kelas IF-49-EXT01.">
+  <link rel="stylesheet" href="/css/styles.css">
+  <script>
+    (() => {
+      try {
+        const saved = localStorage.getItem("studytask-theme");
+        const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.dataset.theme = saved || (prefersDark ? "dark" : "light");
+      } catch (error) {
+        document.documentElement.dataset.theme = "light";
+      }
+    })();
+  </script>
+</head>
+<body class="profile-body">
+  <a class="skip-link" href="#profil">Lewati ke konten</a>
+
+  <header class="profile-top">
+    <div class="profile-top-inner">
+      <div class="brand">
+        <h1>StudyTask</h1>
+        <p>Ruang kerja kelas</p>
+      </div>
+      <nav class="profile-nav" aria-label="Navigasi">
+        <a href="/">Buka aplikasi</a>
+        <a href="#profil" aria-current="page">Profil anggota</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="profile-main" id="profil">
+    <section class="profile-head" aria-labelledby="profil-title">
+      <p class="view-kicker">Komputasi Awan dan Terdistribusi</p>
+      <h2 id="profil-title">Ayayo Team</h2>
+      <p class="view-lede">
+        Kelas IF-49-EXT01, semester ganjil 2026/2027. Empat anggota yang mengerjakan Tugas 9 sampai 15
+        pada satu aplikasi StudyTask yang sama.
+      </p>
+      <dl class="profile-meta">
+        <div><dt>Mata kuliah</dt><dd>CAK3EAB3 Komputasi Awan dan Terdistribusi</dd></div>
+        <div><dt>Dosen</dt><dd>Erwid Musthofa Jadied, S.T., M.T.</dd></div>
+        <div><dt>Program studi</dt><dd>S1 Teknik Informatika</dd></div>
+        <div><dt>Institusi</dt><dd>Universitas Telkom, Bandung</dd></div>
+      </dl>
+    </section>
+
+    <section aria-labelledby="anggota-title">
+      <h3 id="anggota-title" class="profile-section-title">Anggota kelompok</h3>
+      <ul class="member-grid">
+        <li class="member-card">
+          <p class="member-role">Ketua kelompok</p>
+          <h4>Gede Astu Nugraha</h4>
+          <p class="member-nim">103012580026</p>
+          <p class="member-task">
+            Tugas 9 nomor 2.1–2.2 (ide, fitur, sketsa); Tugas 13 nomor 1.
+          </p>
+          <p class="member-contact">gede.astu@example.com</p>
+        </li>
+        <li class="member-card">
+          <p class="member-role">Anggota</p>
+          <h4>Rafa Suryaputra</h4>
+          <p class="member-nim">103012580048</p>
+          <p class="member-task">
+            Tugas 9 nomor 3 (scalability); Tugas 13 nomor 1.
+          </p>
+          <p class="member-contact">rafa.suryaputra@example.com</p>
+        </li>
+        <li class="member-card">
+          <p class="member-role">Anggota</p>
+          <h4>Firdaus Akbar Amrullah</h4>
+          <p class="member-nim">103012580011</p>
+          <p class="member-task">
+            Tugas 9 nomor 4 (load balancing); Tugas 13 nomor 1.
+          </p>
+          <p class="member-contact">firdaus.akbar@example.com</p>
+        </li>
+        <li class="member-card">
+          <p class="member-role">Anggota</p>
+          <h4>Muhammad Raihan Fahrifi</h4>
+          <p class="member-nim">103012580017</p>
+          <p class="member-task">
+            Tugas 9 nomor 1 dan 2.3 (akun AWS, use case); Tugas 13 nomor 2.
+          </p>
+          <p class="member-contact">raihan.fahrifi@example.com</p>
+        </li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="kontribusi-title">
+      <h3 id="kontribusi-title" class="profile-section-title">Pembagian kerja Tugas 10–15</h3>
+      <div class="table-wrap">
+        <table class="data-table">
+          <caption class="sr-only">Pembagian kerja kelompok per tugas</caption>
+          <thead>
+            <tr>
+              <th scope="col">Tugas</th>
+              <th scope="col">Fokus</th>
+              <th scope="col">Penanggung jawab</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="cell-name">Tugas 10</td>
+              <td>Wireframe, arsitektur VM dan load balancer, subnetting</td>
+              <td class="cell-muted">Gede Astu Nugraha, Rafa Suryaputra</td>
+            </tr>
+            <tr>
+              <td class="cell-name">Tugas 11</td>
+              <td>High-fidelity wireframe, kode GitHub, EC2, arsitektur tiga tier</td>
+              <td class="cell-muted">Firdaus Akbar Amrullah, Muhammad Raihan Fahrifi</td>
+            </tr>
+            <tr>
+              <td class="cell-name">Tugas 12</td>
+              <td>Deploy frontend ke Vercel, halaman profil, tabel jargon</td>
+              <td class="cell-muted">Muhammad Raihan Fahrifi</td>
+            </tr>
+            <tr>
+              <td class="cell-name">Tugas 13</td>
+              <td>Twelve-factor app, vendor SaaS</td>
+              <td class="cell-muted">Gede Astu Nugraha, Rafa Suryaputra</td>
+            </tr>
+            <tr>
+              <td class="cell-name">Tugas 14</td>
+              <td>EC2 apache2, nginx, backend, security group</td>
+              <td class="cell-muted">Firdaus Akbar Amrullah</td>
+            </tr>
+            <tr>
+              <td class="cell-name">Tugas 15</td>
+              <td>Application load balancer dan auto scaling group</td>
+              <td class="cell-muted">Rafa Suryaputra</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="profile-foot">
+    <p>StudyTask · Ayayo Team · Kelas IF-49-EXT01 · 2026</p>
+  </footer>
+</body>
+</html>

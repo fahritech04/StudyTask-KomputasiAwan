@@ -1,12 +1,19 @@
 (() => {
   "use strict";
 
-  const API = "/api";
+  const API_BASE = (document.querySelector('meta[name="studytask-api-base"]')?.content || "")
+    .trim()
+    .replace(/\/+$/, "");
+  const API = `${API_BASE}/api`;
+  const TOKEN_KEY = "studytask-token";
   const ROUTES = {
+    dashboard: { title: "Dashboard", page: "Dashboard" },
     tugas: { title: "Tugas", page: "Tugas" },
     rekap: { title: "Rekap", page: "Rekap" },
     mahasiswa: { title: "Mahasiswa", page: "Mahasiswa" },
     "mata-kuliah": { title: "Mata kuliah", page: "Mata kuliah" },
+    login: { title: "Masuk", page: "Masuk", auth: true },
+    register: { title: "Daftar", page: "Daftar", auth: true },
   };
   const GROUP_ORDER = ["Lewat tenggat", "Hari ini", "Minggu ini", "Nanti", "Selesai"];
   const DATE_FORMAT = new Intl.DateTimeFormat("id-ID", {
@@ -16,6 +23,8 @@
   });
 
   const state = {
+    account: null,
+    token: "",
     mahasiswa: [],
     mataKuliah: [],
     tugas: [],
@@ -23,6 +32,7 @@
     filters: { q: "", idMataKuliah: "", status: "" },
     studentQuery: "",
     courseQuery: "",
+    demo: false,
     ready: false,
   };
 
@@ -97,8 +107,32 @@
     return item.total ? `${item.selesai}/${item.total}` : "Belum ada tugas";
   }
 
+  function readToken() {
+    try {
+      return localStorage.getItem(TOKEN_KEY) || "";
+    } catch (error) {
+      return "";
+    }
+  }
+
+  function writeToken(token) {
+    try {
+      if (token) localStorage.setItem(TOKEN_KEY, token);
+      else localStorage.removeItem(TOKEN_KEY);
+    } catch (error) {
+      /* localStorage can be unavailable in private mode. */
+    }
+  }
+
   async function api(path, options = {}) {
-    const init = { method: options.method || "GET", headers: {} };
+    const method = options.method || "GET";
+    if (state.demo && method !== "GET") {
+      const failure = new Error("Mode demo statis: perubahan data dinonaktifkan.");
+      failure.status = 0;
+      throw failure;
+    }
+    const init = { method, headers: {} };
+    if (state.token) init.headers.Authorization = `Bearer ${state.token}`;
     if (options.body !== undefined) {
       init.headers["Content-Type"] = "application/json";
       init.body = JSON.stringify(options.body);
@@ -112,6 +146,11 @@
       } catch (error) {
         data = null;
       }
+    }
+    if (response.ok && raw && data === null) {
+      const failure = new Error("Respons server bukan JSON.");
+      failure.status = response.status;
+      throw failure;
     }
     if (!response.ok) {
       const failure = new Error(data?.error || `Permintaan gagal (${response.status}).`);
@@ -130,6 +169,23 @@
   }
 
   function cacheElements() {
+    el.appShell = document.getElementById("app-shell");
+    el.authScreen = document.getElementById("auth-screen");
+    el.formLogin = document.getElementById("form-login");
+    el.formRegister = document.getElementById("form-register");
+    el.loginError = document.getElementById("login-error");
+    el.registerError = document.getElementById("register-error");
+    el.logoutButton = document.getElementById("logout-button");
+    el.accountName = document.getElementById("account-name");
+    el.accountRole = document.getElementById("account-role");
+    el.sidebarAccount = document.getElementById("sidebar-account");
+    el.dashboardState = document.getElementById("dashboard-state");
+    el.dashboardContent = document.getElementById("dashboard-content");
+    el.dashboardSummary = document.getElementById("dashboard-summary");
+    el.dashboardDeadlines = document.getElementById("dashboard-deadlines");
+    el.dashboardProgress = document.getElementById("dashboard-progress");
+    el.dashboardGreeting = document.getElementById("dashboard-greeting");
+    el.demoBanner = document.getElementById("demo-banner");
     el.workspace = document.getElementById("workspace");
     el.sidebar = document.getElementById("sidebar");
     el.scrim = document.getElementById("sidebar-scrim");
@@ -140,6 +196,7 @@
     el.topbarPage = document.getElementById("topbar-page");
     el.main = document.getElementById("main");
     el.views = {
+      dashboard: document.getElementById("view-dashboard"),
       tugas: document.getElementById("view-tugas"),
       rekap: document.getElementById("view-rekap"),
       mahasiswa: document.getElementById("view-mahasiswa"),
@@ -208,7 +265,15 @@
 
   function renderRoute({ focus = true } = {}) {
     const raw = window.location.hash.replace(/^#\/?/, "");
-    const name = Object.prototype.hasOwnProperty.call(ROUTES, raw) ? raw : "tugas";
+    if (ROUTES[raw]?.auth) {
+      showAuthScreen();
+      return;
+    }
+    if (!state.account) {
+      showAuthScreen();
+      return;
+    }
+    const name = Object.prototype.hasOwnProperty.call(ROUTES, raw) ? raw : "dashboard";
     for (const [key, section] of Object.entries(el.views)) {
       section.hidden = key !== name;
     }
@@ -221,6 +286,164 @@
     closeSidebar();
     if (focus) {
       el.views[name].querySelector("h2")?.focus();
+    }
+  }
+
+  function authRoute() {
+    const raw = window.location.hash.replace(/^#\/?/, "");
+    return raw === "register" ? "register" : "login";
+  }
+
+  function renderAuthRoute() {
+    const name = authRoute();
+    el.formLogin.hidden = name !== "login";
+    el.formRegister.hidden = name !== "register";
+    document.title = `${ROUTES[name].title} · StudyTask`;
+    const first = el.authScreen.querySelector(
+      name === "login" ? "#login-email" : "#register-name"
+    );
+    first?.focus();
+  }
+
+  function setAccountUI(account) {
+    state.account = account;
+    el.sidebarAccount.hidden = !account;
+    el.accountName.textContent = account ? account.nama : "";
+    el.accountRole.textContent = account ? `${account.peran} · ${account.email}` : "";
+    el.dashboardGreeting.textContent = account
+      ? `Selamat datang, ${account.nama.split(" ")[0]}`
+      : "Ringkasan kelas";
+  }
+
+  function showAuthScreen() {
+    el.authScreen.hidden = false;
+    el.appShell.hidden = true;
+    renderAuthRoute();
+  }
+
+  function showApp() {
+    el.authScreen.hidden = true;
+    el.appShell.hidden = false;
+    const raw = window.location.hash.replace(/^#\/?/, "");
+    if (!raw || ROUTES[raw]?.auth) {
+      window.location.hash = "#/dashboard";
+    }
+    renderRoute({ focus: false });
+  }
+
+  function resetData() {
+    state.mahasiswa = [];
+    state.mataKuliah = [];
+    state.tugas = [];
+    state.rekap = null;
+    state.ready = false;
+    state.filters = { q: "", idMataKuliah: "", status: "" };
+    state.studentQuery = "";
+    state.courseQuery = "";
+  }
+
+  async function signOut({ notify = true } = {}) {
+    const token = state.token;
+    state.token = "";
+    writeToken("");
+    resetData();
+    setAccountUI(null);
+    if (token) {
+      try {
+        await api("/auth/logout", { method: "POST" });
+      } catch (error) {
+        /* Server may already be gone; the local session is cleared either way. */
+      }
+    }
+    showAuthScreen();
+    if (notify) showToast("Sesi berakhir. Silakan masuk kembali.", "error");
+  }
+
+  async function submitLogin(event) {
+    event.preventDefault();
+    const form = el.formLogin;
+    clearFormError(form, el.loginError);
+    if (
+      !validateForm(form, el.loginError, [
+        { name: "email", label: "Email", required: true, type: "email" },
+        { name: "password", label: "Kata sandi", required: true },
+      ])
+    ) {
+      return;
+    }
+    const submit = form.querySelector('button[type="submit"]');
+    submit.disabled = true;
+    try {
+      const result = await api("/auth/login", {
+        method: "POST",
+        body: { email: value(form, "email"), password: value(form, "password") },
+      });
+      form.reset();
+      state.token = result.token;
+      writeToken(result.token);
+      setAccountUI(result.account);
+      showApp();
+      await loadAll();
+    } catch (error) {
+      if (error.status === 401) showFormError(form, el.loginError, error);
+      else showFormError(form, el.loginError, error);
+    } finally {
+      submit.disabled = false;
+    }
+  }
+
+  async function submitRegister(event) {
+    event.preventDefault();
+    const form = el.formRegister;
+    clearFormError(form, el.registerError);
+    if (
+      !validateForm(form, el.registerError, [
+        { name: "nama", label: "Nama lengkap", required: true },
+        { name: "email", label: "Email", required: true, type: "email" },
+        { name: "password", label: "Kata sandi", required: true },
+        { name: "konfirmasi", label: "Ulangi kata sandi", required: true },
+      ])
+    ) {
+      return;
+    }
+    if (value(form, "password") !== value(form, "konfirmasi")) {
+      const box = el.registerError;
+      box.textContent = "Kata sandi dan ulangannya tidak sama.";
+      box.hidden = false;
+      form.elements.namedItem("konfirmasi").setAttribute("aria-invalid", "true");
+      form.elements.namedItem("konfirmasi").focus();
+      return;
+    }
+    if (value(form, "password").length < 8) {
+      const box = el.registerError;
+      box.textContent = "Kata sandi minimal 8 karakter.";
+      box.hidden = false;
+      form.elements.namedItem("password").setAttribute("aria-invalid", "true");
+      form.elements.namedItem("password").focus();
+      return;
+    }
+    const submit = form.querySelector('button[type="submit"]');
+    submit.disabled = true;
+    try {
+      const result = await api("/auth/register", {
+        method: "POST",
+        body: {
+          nama: value(form, "nama"),
+          email: value(form, "email"),
+          password: value(form, "password"),
+        },
+      });
+      form.reset();
+      state.token = result.token;
+      writeToken(result.token);
+      setAccountUI(result.account);
+      showApp();
+      await loadAll();
+      showToast("Akun dibuat. Selamat bekerja.");
+    } catch (error) {
+      showFormError(form, el.registerError, error);
+    } finally {
+      submit.disabled = false;
     }
   }
 
@@ -551,7 +774,47 @@
     }
   }
 
-  function renderSummary() {
+  function setDashboardState(kind, title, message, actionLabel, action) {
+    el.dashboardContent.hidden = true;
+    el.dashboardState.replaceChildren(stateBlock(kind, title, message, actionLabel, action));
+  }
+
+  function renderDashboard() {
+    if (!state.rekap) return;
+    el.dashboardState.replaceChildren();
+    el.dashboardContent.hidden = false;
+    renderSummary(el.dashboardSummary);
+    renderCourseProgress(el.dashboardProgress, state.rekap);
+    renderDeadlines();
+  }
+
+  function renderDeadlines() {
+    el.dashboardDeadlines.replaceChildren();
+    const active = state.tugas
+      .filter((task) => task.status !== "selesai")
+      .sort((a, b) => a.deadline.localeCompare(b.deadline) || a.id - b.id)
+      .slice(0, 5);
+    if (!active.length) {
+      el.dashboardDeadlines.append(
+        make("li", "dashboard-empty", "Tidak ada tugas yang menunggu.")
+      );
+      return;
+    }
+    for (const task of active) {
+      const row = make("li", "deadline-row");
+      if (daysUntil(task.deadline) < 0) row.classList.add("is-overdue");
+      const copy = make("div");
+      copy.append(make("p", "deadline-title", task.judul));
+      copy.append(
+        make("p", "deadline-meta", `${task.mahasiswa_nama} · ${task.mata_kuliah_kode} ${task.mata_kuliah_nama}`)
+      );
+      const when = make("p", "deadline-when", deadlineText(task.deadline));
+      row.append(copy, when);
+      el.dashboardDeadlines.append(row);
+    }
+  }
+
+  function renderSummary(container = el.rekapSummary) {
     const rekap = state.rekap;
     const summary = document.createElement("dl");
     summary.className = "summary-strip";
@@ -569,7 +832,7 @@
       group.append(number);
       summary.append(group);
     }
-    el.rekapSummary.replaceChildren(summary);
+    container.replaceChildren(summary);
   }
 
   function renderMatrix() {
@@ -704,6 +967,7 @@
     const request = ++allRequest;
     if (!silent) {
       renderTaskState("loading");
+      setDashboardState("loading", "Memuat dashboard", "Menyiapkan ringkasan kelas.");
       setStudentState("loading", "Memuat mahasiswa", "Menyiapkan data kelas.");
       setCourseState("loading", "Memuat mata kuliah", "Menyiapkan data kelas.");
       setRekapState("loading", "Memuat rekap", "Menghitung progres kelas.");
@@ -726,6 +990,7 @@
       renderCourseProgress(el.courseProgress, state.rekap);
       renderStudents();
       renderCourses();
+      renderDashboard();
       renderRekap();
       if (state.filters.q || state.filters.idMataKuliah || state.filters.status) {
         await refreshTasks({ loading: !silent });
@@ -735,7 +1000,14 @@
     } catch (error) {
       if (request !== allRequest) return;
       state.ready = false;
+      if (error.status === 401) {
+        await signOut();
+        return;
+      }
       if (!silent) {
+        setDashboardState("error", "Dashboard gagal dimuat", error.message, "Coba lagi", () =>
+          loadAll()
+        );
         renderTaskState("error", error.message, "Coba lagi", () => loadAll());
         setStudentState("error", "Data mahasiswa gagal dimuat", error.message, "Coba lagi", () =>
           loadAll()
@@ -1197,9 +1469,22 @@
       close.closest("dialog")?.close();
     });
 
-    document.querySelector('[data-action="new-tugas"]').addEventListener("click", () => {
-      openTugasDialog();
+    document.querySelectorAll('[data-action="new-tugas"]').forEach((button) => {
+      button.addEventListener("click", () => openTugasDialog());
     });
+    el.logoutButton.onclick = () => signOut({ notify: false });
+    el.formLogin.addEventListener("submit", submitLogin);
+    el.formRegister.addEventListener("submit", submitRegister);
+    for (const [form, box] of [
+      [el.formLogin, el.loginError],
+      [el.formRegister, el.registerError],
+    ]) {
+      form.addEventListener("input", (event) => {
+        if (event.target.matches("[aria-invalid='true']")) {
+          event.target.removeAttribute("aria-invalid");
+        }
+      });
+    }
     document.querySelector('[data-action="new-mahasiswa"]').addEventListener("click", () => {
       openStudentDialog();
     });
@@ -1303,12 +1588,79 @@
     });
   }
 
+  async function loadDemo() {
+    document.body.classList.add("is-demo");
+    el.demoBanner.hidden = false;
+    setAccountUI({ nama: "Ayayo Team", email: "", peran: "Mode demo · data contoh read-only" });
+    el.logoutButton.textContent = "Muat ulang";
+    el.logoutButton.onclick = () => window.location.reload();
+    showApp();
+    setDashboardState("loading", "Memuat dashboard", "Membaca data contoh.");
+    try {
+      const response = await fetch("/data/demo.json", { cache: "no-store" });
+      if (!response.ok) throw new Error(`Data contoh tidak ditemukan (${response.status}).`);
+      const snapshot = await response.json();
+      state.mahasiswa = snapshot.mahasiswa;
+      state.mataKuliah = snapshot.mata_kuliah;
+      state.tugas = snapshot.tugas;
+      state.rekap = snapshot.rekap;
+      state.ready = true;
+      fillFilterCourses();
+      renderFocus();
+      renderCourseProgress(el.courseProgress, state.rekap);
+      renderStudents();
+      renderCourses();
+      renderDashboard();
+      renderRekap();
+      renderTaskList(state.tugas);
+    } catch (error) {
+      setDashboardState("error", "Data contoh gagal dimuat", error.message, "Muat ulang", () =>
+        loadDemo()
+      );
+      showToast(error.message, "error");
+    }
+  }
+
+  async function wantsDemoMode() {
+    const forced = new URLSearchParams(window.location.search).get("demo");
+    if (forced === "0") return false;
+    if (forced === "1") return true;
+    const meta = document.querySelector('meta[name="studytask-demo"]')?.content.trim();
+    if (meta === "1") return true;
+    try {
+      await api("/meta");
+      return false;
+    } catch (error) {
+      return true;
+    }
+  }
+
+  async function restoreSession() {
+    state.demo = await wantsDemoMode();
+    if (state.demo) {
+      await loadDemo();
+      return;
+    }
+    state.token = readToken();
+    if (!state.token) {
+      showAuthScreen();
+      return;
+    }
+    try {
+      const account = await api("/auth/me");
+      setAccountUI(account);
+      showApp();
+      await loadAll();
+    } catch (error) {
+      await signOut({ notify: error.status !== 401 });
+    }
+  }
+
   document.addEventListener("DOMContentLoaded", () => {
     cacheElements();
     bindEvents();
     applyTheme(document.documentElement.dataset.theme || "light", false);
     updateClearButton();
-    renderRoute({ focus: false });
-    loadAll();
+    restoreSession();
   });
 })();

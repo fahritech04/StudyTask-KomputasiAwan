@@ -1,0 +1,31 @@
+[Unit]
+Description=StudyTask Flask API
+Documentation=https://github.com/<akun>/studytask
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=studytask
+Group=studytask
+WorkingDirectory=/opt/studytask
+EnvironmentFile=/opt/studytask/.env
+ExecStart=/opt/studytask/.venv/bin/python run.py
+Restart=on-failure
+RestartSec=3
+
+# Log keluar ke stdout/journal, bukan berkas yang dikelola aplikasi
+# (Twelve-Factor: Logs sebagai event stream).
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=studytask
+
+# Pengerasan dasar.
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=true
+ReadWritePaths=/opt/studytask
+
+[Install]
+WantedBy=multi-user.target
