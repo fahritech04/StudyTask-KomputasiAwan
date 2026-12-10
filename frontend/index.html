@@ -24,6 +24,7 @@
     })();
   </script>
   <script src="/js/app.js" defer></script>
+  <script src="/js/clock.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Lewati ke konten</a>
@@ -55,6 +56,27 @@
     <symbol id="icon-sun" viewBox="0 0 24 24">
       <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/>
       <path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="icon-dashboard" viewBox="0 0 24 24">
+      <rect x="4" y="4" width="6.5" height="6.5" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="icon-tasks" viewBox="0 0 24 24">
+      <rect x="4" y="3.5" width="16" height="17" rx="3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M8.5 12.2l2.2 2.2 4.6-4.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="icon-chart" viewBox="0 0 24 24">
+      <path d="M5 20V10M12 20V4M19 20v-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="icon-users" viewBox="0 0 24 24">
+      <circle cx="9" cy="8.5" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M3.5 19c.6-3 2.8-4.6 5.5-4.6s4.9 1.6 5.5 4.6M16 5.6a3 3 0 0 1 0 5.8M17.5 14.6c1.7.5 2.7 2 3 4.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="icon-book" viewBox="0 0 24 24">
+      <path d="M5 5.5A2.5 2.5 0 0 1 7.5 3H19v15H7.5A2.5 2.5 0 0 0 5 20.5v-15Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 20.5A2.5 2.5 0 0 0 7.5 23H19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="icon-team" viewBox="0 0 24 24">
+      <circle cx="12" cy="8" r="3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 20c.7-3.6 3.4-5.5 7-5.5s6.3 1.9 7 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="icon-logo" viewBox="0 0 24 24">
+      <path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4"/>
     </symbol>
   </svg>
 
@@ -126,19 +148,22 @@
   <div class="app-shell" id="app-shell" hidden>
     <aside class="sidebar" id="sidebar" aria-label="Navigasi utama">
       <div class="brand">
-        <h1>StudyTask</h1>
-        <p>Ruang kerja kelas</p>
+        <span class="brand-logo" aria-hidden="true"><svg class="icon"><use href="#icon-logo"></use></svg></span>
+        <div>
+          <h1>StudyTask</h1>
+          <p>Ruang kerja kelas</p>
+        </div>
       </div>
       <nav class="nav" aria-label="Halaman">
         <p class="nav-label">Ringkasan</p>
-        <a href="#/dashboard" data-route="dashboard">Dashboard</a>
-        <a href="#/tugas" data-route="tugas">Tugas</a>
-        <a href="#/rekap" data-route="rekap">Rekap</a>
+        <a href="#/dashboard" data-route="dashboard"><svg class="icon" aria-hidden="true"><use href="#icon-dashboard"></use></svg><span>Dashboard</span></a>
+        <a href="#/tugas" data-route="tugas"><svg class="icon" aria-hidden="true"><use href="#icon-tasks"></use></svg><span>Tugas</span></a>
+        <a href="#/rekap" data-route="rekap"><svg class="icon" aria-hidden="true"><use href="#icon-chart"></use></svg><span>Rekap</span></a>
         <p class="nav-label">Data kelas</p>
-        <a href="#/mahasiswa" data-route="mahasiswa">Mahasiswa</a>
-        <a href="#/mata-kuliah" data-route="mata-kuliah">Mata kuliah</a>
+        <a href="#/mahasiswa" data-route="mahasiswa"><svg class="icon" aria-hidden="true"><use href="#icon-users"></use></svg><span>Mahasiswa</span></a>
+        <a href="#/mata-kuliah" data-route="mata-kuliah"><svg class="icon" aria-hidden="true"><use href="#icon-book"></use></svg><span>Mata kuliah</span></a>
         <p class="nav-label">Kelompok</p>
-        <a href="/profil.html">Profil anggota</a>
+        <a href="/profil.html"><svg class="icon" aria-hidden="true"><use href="#icon-team"></use></svg><span>Profil anggota</span></a>
       </nav>
       <div class="sidebar-account" id="sidebar-account" hidden>
         <p class="account-name" id="account-name"></p>
@@ -162,6 +187,10 @@
           <span class="topbar-slash" aria-hidden="true">/</span>
           <span id="topbar-page">Tugas</span>
         </p>
+        <div class="topbar-clock" aria-hidden="true">
+          <strong id="topbar-time">--:--</strong>
+          <span id="topbar-date"></span>
+        </div>
         <button class="quiet-button theme-toggle" id="theme-toggle" type="button" aria-label="Mode gelap">
           <svg class="icon" aria-hidden="true"><use id="theme-icon" href="#icon-moon"></use></svg>
           <span id="theme-label">Mode gelap</span>
