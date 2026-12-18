@@ -4,6 +4,15 @@ Ruang kerja kelas untuk mengelola mahasiswa, mata kuliah, tugas, dan progres. Ba
 
 Ruang lingkup repositori ini adalah tugas 9 sampai 15: satu aplikasi yang sama dipakai untuk sketsa, wireframe, kode GitHub, deploy frontend ke Vercel, deploy frontend/backend ke EC2, dan contoh application load balancer. Autentikasi memakai token bearer di memori; tidak ada basis data dan tidak ada sesi yang bertahan setelah server dimuat ulang.
 
+## Kelompok Ayayo Team
+| No | Nama | NIM |
+| --- | --- | --- |
+| 1 | Rafa Suryaputra | 103012580048 |
+| 2 | Firdaus Akbar Amrullah | 103012580011 |
+| 3 | Gede Astu Nugraha | 103012580026 |
+| 4 | Muhammad Raihan Fahrifi | 103012580017 |
+
+
 ## Prasyarat
 
 - Python 3.9 atau lebih baru (diuji pada Python 3.14.7 dan Flask 3.1.3)
