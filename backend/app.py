@@ -226,16 +226,18 @@ def cors_origins():
 
 
 def configure_logging():
-    level_name = (os.environ.get("LOG_LEVEL") or "INFO").upper()
-    level = getattr(logging, level_name, logging.INFO)
     logger = logging.getLogger("studytask")
+    if not logger.handlers:
+        handler = logging.StreamHandler(sys.stdout)
+        handler.setFormatter(logging.Formatter("%(asctime)s %(levelname)s %(message)s"))
+        logger.addHandler(handler)
+        logger.propagate = False
+    raw = (os.environ.get("LOG_LEVEL") or "INFO").strip().upper()
+    level = logging.getLevelName(raw)
+    if not isinstance(level, int):
+        logger.warning("LOG_LEVEL=%s tidak dikenal. Memakai INFO.", raw)
+        level = logging.INFO
     logger.setLevel(level)
-    if logger.handlers:
-        return logger
-    handler = logging.StreamHandler(sys.stdout)
-    handler.setFormatter(logging.Formatter("%(asctime)s %(levelname)s %(message)s"))
-    logger.addHandler(handler)
-    logger.propagate = False
     return logger
 
 

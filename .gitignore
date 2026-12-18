@@ -3,3 +3,5 @@ __pycache__/
 .venv/
 .env
 *.log
+# Arsip kode untuk LMS tidak ikut dilacak Git.
+studytask.zip

@@ -27,17 +27,28 @@ from backend.app import create_app  # noqa: E402  (harus setelah .env dimuat)
 app = create_app()
 
 
+def env_int(name, default):
+    """Ambil bilangan bulat dari environment, berhenti dengan pesan jelas bila salah."""
+    raw = (os.environ.get(name) or "").strip()
+    if not raw:
+        return default
+    try:
+        return int(raw)
+    except ValueError:
+        raise SystemExit(f"{name}={raw!r} bukan bilangan bulat. Perbaiki .env atau environment.")
+
+
 def main():
     parser = argparse.ArgumentParser(description="Jalankan server StudyTask.")
     parser.add_argument(
         "--host",
-        default=os.environ.get("HOST", "127.0.0.1"),
+        default=(os.environ.get("HOST") or "127.0.0.1").strip(),
         help="Alamat bind (default: HOST atau 127.0.0.1). Gunakan 0.0.0.0 untuk LAN/EC2.",
     )
     parser.add_argument(
         "--port",
         type=int,
-        default=int(os.environ.get("PORT", "5000")),
+        default=env_int("PORT", 5000),
         help="Port HTTP (default: PORT atau 5000).",
     )
     args = parser.parse_args()

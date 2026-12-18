@@ -1,6 +1,6 @@
 [Unit]
 Description=StudyTask Flask API
-Documentation=https://github.com/<akun>/studytask
+Documentation=https://github.com/fahritech04/StudyTask-KomputasiAwan
 After=network-online.target
 Wants=network-online.target
 
@@ -15,7 +15,9 @@ Restart=on-failure
 RestartSec=3
 
 # Log keluar ke stdout/journal, bukan berkas yang dikelola aplikasi
-# (Twelve-Factor: Logs sebagai event stream).
+# (Twelve-Factor: Logs sebagai event stream). Tanpa buffering agar
+# baris log langsung sampai ke journal dan terlihat di pemantau.
+Environment=PYTHONUNBUFFERED=1
 StandardOutput=journal
 StandardError=journal
 SyslogIdentifier=studytask

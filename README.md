@@ -20,6 +20,18 @@ Ruang lingkup repositori ini adalah tugas 9 sampai 15: satu aplikasi yang sama d
 - Git, untuk tugas 11
 - Tanpa database, tanpa Node.js, tanpa layanan cloud untuk menjalankan secara lokal
 
+## Dependensi
+
+Tiga berkas memisahkan dependensi langsung, versi terkunci, dan alat bantu:
+
+| Berkas | Isi | Dipakai untuk |
+| --- | --- | --- |
+| `requirements.txt` | `Flask==3.1.3`, satu-satunya dependensi langsung | deklarasi; versi dinaikkan di sini |
+| `requirements.lock` | Flask + Jinja2, MarkupSafe, Werkzeug, blinker, click, itsdangerous (semua terkunci) | `pip install -r requirements.lock` di mesin baru, pengembangan maupun server |
+| `requirements-tools.txt` | `-r requirements.lock` + `websocket-client==1.9.2` | hanya `tools/capture.py` (tangkapan layar lewat CDP) |
+
+Frontend tidak punya dependensi: HTML, CSS, dan JavaScript murni tanpa build step, sehingga `vercel.json` cukup menetapkan `outputDirectory: frontend`. Berkas `.python-version` mencatat versi Python pengembangan (3.14.7); server memakai `python3` bawaan Ubuntu yang memenuhi syarat `>= 3.9`.
+
 ## Instalasi
 
 Jalankan dari root repositori (folder yang berisi `run.py`).
@@ -30,7 +42,7 @@ Jalankan dari root repositori (folder yang berisi `run.py`).
 py -3 -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install --upgrade pip
-python -m pip install -r requirements.txt
+python -m pip install -r requirements.lock
 ```
 
 Bila PowerShell menolak aktivasi (`running scripts is disabled`), pakai Command Prompt:
@@ -39,7 +51,7 @@ Bila PowerShell menolak aktivasi (`running scripts is disabled`), pakai Command 
 py -3 -m venv .venv
 .venv\Scripts\activate.bat
 python -m pip install --upgrade pip
-python -m pip install -r requirements.txt
+python -m pip install -r requirements.lock
 ```
 
 atau izinkan hanya untuk sesi itu:
@@ -54,10 +66,10 @@ Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
-python -m pip install -r requirements.txt
+python -m pip install -r requirements.lock
 ```
 
-Tanpa virtual environment juga bisa (`python -m pip install -r requirements.txt`), tetapi tidak disarankan karena versi Flask bercampur dengan proyek lain.
+Tanpa virtual environment juga bisa (`python -m pip install -r requirements.lock`), tetapi tidak disarankan karena versi Flask bercampur dengan proyek lain.
 
 ## Menjalankan
 
@@ -97,6 +109,8 @@ HOST=0.0.0.0 PORT=8000 python run.py
 | `LOG_LEVEL` | `INFO` | Level log ke stdout. Log ditulis sebagai event stream, bukan berkas yang dikelola aplikasi. |
 
 Semua variabel itu juga dapat ditulis di `.env` (lihat `.env.example`); `run.py` memuat berkas tersebut tanpa menimpa nilai environment yang sudah ada.
+
+Nilai yang salah ditangani secara eksplisit, bukan dibiarkan gagal diam-diam: `PORT` non-numerik menghentikan proses lewat `SystemExit` dengan pesan yang menyebut variabelnya, sedangkan `LOG_LEVEL` yang tidak dikenal diganti `INFO` disertai satu baris peringatan di stdout.
 
 ### Diakses anggota lain di LAN
 
@@ -198,8 +212,8 @@ Semua `GET` bersifat publik agar mudah didemokan; setiap `POST`, `PUT`, dan `DEL
 ```bash
 git add .
 git commit -m "StudyTask"
-git remote add origin https://github.com/<akun>/<repo>.git
-git push -u origin main
+git remote add origin https://github.com/fahritech04/StudyTask-KomputasiAwan.git
+git push -u origin master
 ```
 
 Jangan commit `.venv/`, `.env`, atau `*.log` (sudah ada di `.gitignore`).
@@ -227,11 +241,11 @@ Cara cepat: lampirkan `deploy/ec2/bootstrap.sh` sebagai user data, atau jalankan
 ```bash
 sudo apt update
 sudo apt install -y python3-venv python3-pip git
-sudo git clone https://github.com/<akun>/studytask.git /opt/studytask
+sudo git clone https://github.com/fahritech04/StudyTask-KomputasiAwan.git /opt/studytask
 cd /opt/studytask
 sudo python3 -m venv .venv
-sudo .venv/bin/pip install -r requirements.txt
-sudo cp .env.example .env && sudo nano .env      # HOST=0.0.0.0
+sudo .venv/bin/pip install -r requirements.lock
+sudo cp .env.example .env && sudo nano .env      # APP_ENV=production, HOST=0.0.0.0
 sudo cp deploy/systemd/studytask.service /etc/systemd/system/
 sudo systemctl daemon-reload && sudo systemctl enable --now studytask
 curl http://127.0.0.1:5000/api/health
@@ -253,6 +267,12 @@ sudo nginx -t && sudo systemctl restart nginx
 ```
 
 Security group frontend: inbound TCP 80 dari `0.0.0.0/0`. Dengan proxy ini frontend memanggil `/api` pada origin yang sama, jadi `CORS_ORIGINS` tidak diperlukan.
+
+Halaman Apache2 untuk Tugas 14 nomor 1 berada di instance tersendiri karena Apache2 dan nginx sama-sama memakai port 80:
+
+```bash
+sudo bash deploy/ec2/apache-index.sh
+```
 
 Alternatif tanpa proxy: isi `studytask-api-base` dengan public DNS backend dan set `CORS_ORIGINS` ke domain frontend.
 

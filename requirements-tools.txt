@@ -1,0 +1,5 @@
+# Alat bantu pengembangan, bukan dependensi runtime.
+# websocket-client dipakai tools/capture.py untuk tangkapan layar lewat CDP.
+#   pip install -r requirements-tools.txt
+-r requirements.lock
+websocket-client==1.9.2
